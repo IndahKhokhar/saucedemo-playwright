@@ -1,0 +1,5 @@
+case,first_name,last_name,postal_code,error
+missing_first_name,,Khan,54000,Error: First Name is required
+missing_last_name,Ali,,54000,Error: Last Name is required
+missing_postal_code,Ali,Khan,,Error: Postal Code is required
+all_empty,,,,Error: First Name is required

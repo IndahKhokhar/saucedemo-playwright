@@ -1,0 +1,8 @@
+[
+  {"case": "wrong_password",  "username": "standard_user",   "password": "wrong_pass",   "error": "Epic sadface: Username and password do not match any user in this service"},
+  {"case": "unknown_user",    "username": "no_such_user",    "password": "secret_sauce", "error": "Epic sadface: Username and password do not match any user in this service"},
+  {"case": "empty_username",  "username": "",                "password": "secret_sauce", "error": "Epic sadface: Username is required"},
+  {"case": "empty_password",  "username": "standard_user",   "password": "",             "error": "Epic sadface: Password is required"},
+  {"case": "both_empty",      "username": "",                "password": "",             "error": "Epic sadface: Username is required"},
+  {"case": "locked_out_user", "username": "locked_out_user", "password": "secret_sauce", "error": "Epic sadface: Sorry, this user has been locked out."}
+]

@@ -1,0 +1,10 @@
+{
+  "single_item": [
+    {"slug": "sauce-labs-backpack", "name": "Sauce Labs Backpack"}
+  ],
+  "multiple_items": [
+    {"slug": "sauce-labs-backpack", "name": "Sauce Labs Backpack"},
+    {"slug": "sauce-labs-bike-light", "name": "Sauce Labs Bike Light"},
+    {"slug": "sauce-labs-bolt-t-shirt", "name": "Sauce Labs Bolt T-Shirt"}
+  ]
+}
