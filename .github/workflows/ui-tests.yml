@@ -1,0 +1,45 @@
+name: SauceDemo UI tests
+
+on:
+  push:
+  workflow_dispatch:   # adds a "Run workflow" button on the Actions tab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and browser
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run tests
+        run: |
+          pytest --browser ${{ matrix.browser }} \
+            --screenshot on --output test-results \
+            --junitxml=reports/junit-${{ matrix.browser }}.xml \
+            --html=reports/report-${{ matrix.browser }}.html --self-contained-html
+
+      - name: Write run summary
+        if: always()
+        run: python utils/ci_summary.py reports/junit-${{ matrix.browser }}.xml ${{ matrix.browser }} >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.browser }}
+          path: |
+            reports/
+            screenshots/
+            test-results/
